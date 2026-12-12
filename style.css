@@ -1,0 +1,712 @@
+/* =================================
+   1. GENERAL PAGE STYLING
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #F5F0FF, #EDE7F6);
+    margin: 0;
+    padding: 20px;
+    color: #E91E63;
+}
+
+
+/* =================================
+   2. HEADER
+================================= */
+
+header {
+    width: 100%;
+    text-align: center;
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #6A1B9A;
+    font-size: 36px;
+}
+
+h2 {
+    color: #7B2CBF;
+    font-size: 24px;
+}
+
+h3 {
+    color: #4A148C;
+}
+
+p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   3. MAIN CONTENT
+================================= */
+
+main {
+    width: 100%;
+    max-width: none;
+    margin: 30px auto;
+}
+
+main > section {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+
+/* =================================
+   4. DASHBOARD
+================================= */
+
+.dashboard {
+    width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard h2 {
+    margin-bottom: 20px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: #f3edff;
+    padding: 20px 12px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #e3d5ff;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #64258f;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #8e44ad;
+    margin: 0;
+}
+
+
+/* =================================
+   5. ADD TASK FORM
+================================= */
+
+.task-form-section {
+    width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.task-form-section h2 {
+    margin-bottom: 20px;
+}
+
+.task-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #64258f;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5c5e8;
+    border-radius: 8px;
+}
+
+.form-button {
+    grid-column: span 2;
+}
+
+
+/* =================================
+   6. BUTTONS
+================================= */
+
+button {
+    background-color: #1565C0;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #4A148C;
+}
+
+
+/* =================================
+   7. WORKSPACE LAYOUT
+================================= */
+
+.workspace-layout {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+.workspace-left-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.workspace-layout > .task-list {
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* =================================
+   8. TASK LIST PANEL
+================================= */
+
+.task-list {
+    width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.task-list h2 {
+    margin-bottom: 5px;
+}
+#task-filter {
+    display: block;
+    width: 150px;
+    padding: 10px;
+    border: 1px solid #d5c5e8;
+    border-radius: 8px;
+    background: #f8f4ff;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+
+/* =================================
+   9. TASK CONTAINER AND SCROLLBAR
+================================= */
+
+.task-container {
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    margin-top: 15px;
+    padding: 5px 10px 5px 5px;
+
+    box-sizing: border-box;
+}
+
+.task-container::-webkit-scrollbar {
+    width: 7px;
+}
+
+.task-container::-webkit-scrollbar-thumb {
+    background: #b49ddb;
+    border-radius: 10px;
+}
+
+.task-container::-webkit-scrollbar-track {
+    background: #f1eafa;
+    border-radius: 10px;
+}
+
+
+/* =================================
+   10. INDIVIDUAL TASK CARDS
+================================= */
+
+.task-card {
+    width: 100%;
+    min-width: 0;
+    background: #f8f4ff;
+    border: 1px solid #e3d5ff;
+    border-left: 5px solid #8e44ad;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+    box-sizing: border-box;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+}
+
+.task-card h3 {
+    color: #64258f;
+    margin-bottom: 10px;
+    padding: 8px 5px;
+    font-size: 17px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.task-card p {
+    margin: 8px 0;
+}
+
+.task-card button {
+    margin: 8px 8px 0 0;
+    padding: 9px 15px;
+}
+
+
+/* =================================
+   11. EXPANDABLE TASK DETAILS
+================================= */
+
+.task-details {
+    display: none;
+    margin-top: 10px;
+}
+
+.task-details.expanded {
+    display: block;
+}
+
+
+/* =================================
+   12. COMPACT TASK CARD LAYOUT
+================================= */
+
+.task-info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.task-info-row p {
+    margin: 5px 0;
+}
+
+.deadline-status {
+    text-align: center;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+
+/* =================================
+   13. TODAY'S STUDY PROGRESS
+================================= */
+
+.today-progress-section,
+.priority-overview-section {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.today-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.today-stats > div {
+    background: #f3edff;
+    padding: 15px 8px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #e3d5ff;
+}
+
+.today-stats h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.today-stats p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8e44ad;
+    margin: 0;
+}
+
+
+/* =================================
+   14. PROGRESS BAR
+================================= */
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e3d5ff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#today-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #8e44ad;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+
+/* =================================
+   15. PRIORITY OVERVIEW
+================================= */
+
+.priority-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.priority-card {
+    padding: 15px 8px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.priority-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.priority-card p {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.high-priority {
+    background: #ffebee;
+}
+
+.medium-priority {
+    background: #fff3e0;
+}
+
+.low-priority {
+    background: #e8f5e9;
+}
+
+
+/* =================================
+   16. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #666666;
+}
+
+
+/* =================================
+   17. TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .task-card {
+        padding: 15px;
+    }
+}
+
+
+/* =================================
+   18. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    main {
+        width: 100%;
+        margin: 15px auto;
+    }
+
+    .dashboard,
+    .task-form-section,
+    .task-list {
+        padding: 15px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-button {
+        grid-column: span 1;
+    }
+
+    .task-card {
+        width: 100%;
+    }
+
+    .task-info-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+    }
+
+    .today-stats,
+    .priority-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .today-stats h3,
+    .priority-card h3 {
+        font-size: 12px;
+    }
+
+    button {
+        padding: 10px 12px;
+    }
+
+    footer {
+        font-size: 13px;
+    }
+}
+
+
+/* =================================
+   19. SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 450px) {
+
+    .workspace-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* Welcome Section Enhancement */
+
+#welcome-heading {
+    font-size: 42px;
+    font-weight: 800;
+    color: #6A1B9A;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.welcome-section p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #6B5B7B;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+    text-align: center;
+}
+/* Welcome Section Styling */
+
+.welcome-section {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+#welcome-heading {
+    font-size: 42px;
+    font-weight: 800;
+    color: #6A1B9A;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #6B5B7B;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+    text-align: center;
+    margin-top: 0;
+}
+header h1 {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #6A1B9A;
+    text-align: center;
+}
+header p {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    color: #6B5B7B;
+    text-align: center;
+    line-height: 1.8;
+}
+/* =================================
+   DECORATIVE HEADER DESIGN
+================================= */
+
+.main-header {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    align-items: center;
+    text-align: center;
+    padding: 25px 30px;
+    gap: 15px;
+}
+
+.header-center {
+    text-align: center;
+}
+
+.header-center h1 {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #6A1B9A;
+    margin-bottom: 12px;
+}
+
+.header-center p {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    color: #6B5B7B;
+    line-height: 1.8;
+}
+
+.header-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.header-side p {
+    font-size: 17px;
+    font-weight: bold;
+    color: #7B2CBF;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .main-header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .header-side {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .header-icon {
+        font-size: 32px;
+        margin: 0;
+    }
+
+    .header-center h1 {
+        font-size: 30px;
+    }
+
+    .header-center p {
+        font-size: 16px;
+    }
+
+    .header-side p {
+        font-size: 14px;
+    }
+}

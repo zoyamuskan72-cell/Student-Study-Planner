@@ -1,0 +1,234 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+&#x20;   \<title>Student Study Planner\</title>
+&#x20;   \<link rel="stylesheet" href="style.css">
+\</head>
+
+\<body>
+
+```
+<!-- Header -->
+<header>
+    <header class="main-header">
+
+    <div class="header-side left-side">
+        <div class="header-icon">📚</div>
+        <p>Dream.<br>Plan.<br>Achieve.</p>
+    </div>
+
+    <div class="header-center">
+        <h1>Student Study Planner</h1>
+        <p>Plan your studies, manage your tasks and Achieve the goal.</p>
+    </div>
+
+    <div class="header-side right-side">
+        <div class="header-icon">🎯</div>
+        <p>One task<br>at a time.</p>
+    </div>
+
+</header>
+<main>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+    <h2 id="welcome-heading">Welcome, Student!</h2>
+    <p>Organize your daily tasks and manage your study schedule.</p>
+</section>
+    <!-- Dashboard Section -->
+    <section class="dashboard">
+
+        <h2>My Dashboard</h2>
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="total-tasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Tasks</h3>
+                <p id="pending-tasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed Tasks</h3>
+                <p id="completed-tasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Overdue Tasks</h3>
+                <p id="overdue-tasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completion Percentage</h3>
+                <p id="completion-percentage">0%</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Workspace Layout -->
+    <div class="workspace-layout">
+
+        <!-- Left Column -->
+        <div class="workspace-left-column">
+
+            <!-- Add Task Section -->
+            <section class="task-form-section">
+
+                <h2>Add New Task</h2>
+
+                <form class="task-form">
+
+                    <div class="form-group">
+                        <label for="task-name">Task Name:</label>
+                        <input
+                            type="text"
+                            id="task-name"
+                            placeholder="Enter task name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-subject">Subject:</label>
+                        <input
+                            type="text"
+                            id="task-subject"
+                            placeholder="Enter subject"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-date">Due Date:</label>
+                        <input
+                            type="date"
+                            id="task-date"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Priority:</label>
+
+                        <select id="task-priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+
+                    <div class="form-button">
+                        <button type="submit">Add Task</button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Today's Study Progress -->
+            <section class="today-progress-section">
+
+                <h2>Today's Study Progress</h2>
+
+                <div class="today-stats">
+
+                    <div>
+                        <h3>Total Tasks Today</h3>
+                        <p id="today-total">0</p>
+                    </div>
+
+                    <div>
+                        <h3>Completed</h3>
+                        <p id="today-completed">0</p>
+                    </div>
+
+                    <div>
+                        <h3>Remaining</h3>
+                        <p id="today-remaining">0</p>
+                    </div>
+
+                </div>
+
+                <div class="progress-track">
+                    <div id="today-progress-bar"></div>
+                </div>
+
+                <p id="today-progress-text">0% Completed</p>
+
+            </section>
+
+            <!-- Priority Overview -->
+            <section class="priority-overview-section">
+
+                <h2>Priority Overview</h2>
+
+                <div class="priority-stats">
+
+                    <div class="priority-card high-priority">
+                        <h3>High</h3>
+                        <p id="high-priority-count">0</p>
+                    </div>
+
+                    <div class="priority-card medium-priority">
+                        <h3>Medium</h3>
+                        <p id="medium-priority-count">0</p>
+                    </div>
+
+                    <div class="priority-card low-priority">
+                        <h3>Low</h3>
+                        <p id="low-priority-count">0</p>
+                    </div>
+
+                </div>
+
+                <p>Counts include pending tasks only.</p>
+
+            </section>
+
+        </div>
+
+        <!-- Right Column: My Daily Tasks -->
+        <section class="task-list">
+
+            <h2>My Daily Tasks</h2>
+
+            <select id="task-filter">
+
+                <option value="all">All Tasks</option>
+                <option value="pending">Pending Tasks</option>
+                <option value="completed">Completed Tasks</option>
+
+            </select>
+
+            <!-- Dynamic Tasks Appear Here -->
+            <div class="task-container" id="task-list">
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>Student Study Planner | Keep Learning, Keep Growing!</p>
+</footer>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+```
+
+\</body> \</html>
