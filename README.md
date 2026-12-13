@@ -5,7 +5,11 @@ A responsive web application designed to help students organize their daily stud
 ## 🌐 Live Demo
 
 [Visit Student Study Planner](https://zoyamuskan72-cell.github.io/Student-Study-Planner/)
+![Dashboard](screenshots/dashboard.png)
 
+![Study Workspace](screenshots/study-workspace.png)
+
+![Daily Tasks](screenshots/daily-tasks.png)
 ## ✨ Features
 
 - Add study tasks with subject, due date, and priority.
